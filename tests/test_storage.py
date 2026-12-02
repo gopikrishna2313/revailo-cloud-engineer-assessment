@@ -36,3 +36,11 @@ def test_same_page_with_different_receipts_is_not_stored_twice(db):
     assert repo_results.record(db, "receipt-2", "st-4", 1, 10.0) is False
 
     assert repo_results.count(db, "st-4") == 1
+
+def test_different_drawing_scales_have_different_fingerprints():
+    from takeoff.api.schemas import build_job
+
+    job_scale_48 = build_job("scale-1", 10, scale=48)
+    job_scale_96 = build_job("scale-2", 10, scale=96)
+
+    assert job_scale_48.fingerprint != job_scale_96.fingerprint
