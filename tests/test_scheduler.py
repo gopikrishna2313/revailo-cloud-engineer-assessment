@@ -48,3 +48,15 @@ def test_transient_errors_are_retried_then_succeed(db):
         ok = dispatcher.run_page(db, job, 1, limiter.local(1), policy)
     assert ok is True
     assert invoke.call_count == 3
+
+
+def test_job_is_settled_when_all_pages_are_done_or_failed():
+    from takeoff.scheduler.completion import is_settled
+
+    row = {
+        "total_pages": 3,
+        "pages_done": 2,
+        "pages_failed": 1,
+    }
+
+    assert is_settled(row) is True
