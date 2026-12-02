@@ -60,3 +60,19 @@ def test_job_is_settled_when_all_pages_are_done_or_failed():
     }
 
     assert is_settled(row) is True
+
+
+def test_gate_for_uses_shared_account_gate_when_enabled(monkeypatch):
+    from takeoff.scheduler import dispatcher
+
+    monkeypatch.setattr(dispatcher.flags, "SHARED_GATE", True)
+    limiter.reset_registry()
+
+    job_one = build_job("shared-1", 2)
+    job_two = build_job("shared-2", 2)
+
+    gate_one = dispatcher.gate_for(job_one)
+    gate_two = dispatcher.gate_for(job_two)
+
+    assert gate_one is gate_two
+    assert gate_one.capacity == dispatcher.settings.vision.max_in_flight

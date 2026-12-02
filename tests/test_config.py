@@ -30,3 +30,9 @@ def test_env_overrides_file(tmp_path):
 def test_unset_flag_defaults_off(tmp_path):
     s = loader.load(path=tmp_path / "missing.toml", environ={})
     assert s.section("flags").get("nope", False) is False
+
+
+def test_shared_gate_flag_is_enabled_from_vision_settings():
+    from takeoff.config import flags
+
+    assert flags.SHARED_GATE is True
