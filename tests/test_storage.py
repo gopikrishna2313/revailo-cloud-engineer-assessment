@@ -44,3 +44,16 @@ def test_different_drawing_scales_have_different_fingerprints():
     job_scale_96 = build_job("scale-2", 10, scale=96)
 
     assert job_scale_48.fingerprint != job_scale_96.fingerprint
+
+
+def test_sheet_labels_are_unique_at_series_boundaries():
+    from takeoff.workers.render import sheet_label
+
+    pages = (1, 99, 100, 150, 198, 199, 200)
+    labels = [sheet_label(page) for page in pages]
+
+    assert labels == [
+        "A-01", "A-99", "B-01", "B-51",
+        "B-99", "C-01", "C-02",
+    ]
+    assert len(labels) == len(set(labels))
