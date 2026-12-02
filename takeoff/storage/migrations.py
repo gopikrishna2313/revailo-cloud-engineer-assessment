@@ -11,6 +11,10 @@ MIGRATIONS = [
     (3, "ALTER TABLE results ADD COLUMN source TEXT NOT NULL DEFAULT 'vision'"),
     (4, "ALTER TABLE jobs ADD COLUMN fingerprint TEXT NOT NULL DEFAULT ''"),
     (5, "CREATE INDEX IF NOT EXISTS results_by_job ON results (job_id, page_no)"),
+    (6, """
+        CREATE UNIQUE INDEX IF NOT EXISTS results_one_per_page
+        ON results (job_id, page_no)
+    """),
 ]
 
 

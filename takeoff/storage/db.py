@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS results (
     source     TEXT NOT NULL DEFAULT 'vision'
 );
 CREATE INDEX IF NOT EXISTS results_by_job ON results (job_id, page_no);
+ CREATE UNIQUE INDEX IF NOT EXISTS results_one_per_page
+ON results (job_id, page_no);
 """
 
 _BUSY_RETRIES = 5

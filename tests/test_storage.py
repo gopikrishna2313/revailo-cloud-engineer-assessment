@@ -29,3 +29,10 @@ def test_page_rows_are_created_with_the_job(db):
     assert repo_pages.count_by_status(db, "st-3") == {"pending": 5}
     repo_pages.set_status(db, "st-3", 2, "done")
     assert repo_pages.count_by_status(db, "st-3") == {"pending": 4, "done": 1}
+def test_same_page_with_different_receipts_is_not_stored_twice(db):
+    repo_jobs.create(db, build_job("st-4", 1))
+
+    assert repo_results.record(db, "receipt-1", "st-4", 1, 10.0) is True
+    assert repo_results.record(db, "receipt-2", "st-4", 1, 10.0) is False
+
+    assert repo_results.count(db, "st-4") == 1
