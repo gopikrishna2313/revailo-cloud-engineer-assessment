@@ -77,4 +77,23 @@ PENDING — Terraform destroy and verification that all created resources are re
 - The DynamoDB conditional write prevents duplicate keys and verifies existing values.
 - The Step Functions Map has MaxConcurrency set to 10. This is per execution, not an account-wide concurrency limit across multiple executions or environments.
 - The deployment has not yet been verified under concurrent executions.
-- Cleanup and final resource verification remain outstanding.
+- Cleanup and final resource verification completed; see evidence below.
+
+## Cleanup verification
+
+Cleanup date/time: 2026-12-05 00:13:58 UTC.
+
+Terraform destroy result:
+- `Destroy complete! Resources: 8 destroyed.`
+- `terraform state list`: no resources listed.
+- `terraform output`: no outputs found after destruction.
+
+Direct AWS verification in us-east-2:
+- Step Functions: `StateMachineDoesNotExist`.
+- Lambda: `ResourceNotFoundException`.
+- DynamoDB: `ResourceNotFoundException`.
+- Lambda IAM role: `NoSuchEntity`.
+- Step Functions IAM role: `NoSuchEntity`.
+- CloudWatch log group: `logGroups: []`.
+
+Conclusion: All eight Terraform-managed deployment resources were destroyed and the named AWS resources were confirmed absent.
